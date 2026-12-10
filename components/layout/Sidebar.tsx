@@ -1,22 +1,10 @@
-
 'use client'
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
-  Activity,
-  BarChart3,
-  Bell,
-  Database,
-  Droplets,
-  Fish,
-  Gauge,
-  Lightbulb,
-  Settings,
-  SlidersHorizontal,
-  Waves,
-  Cpu,
-  Utensils,
+  Activity, BarChart3, Bell, Cpu, Database, Droplets,
+  Fish, Gauge, Lightbulb, Settings, Utensils,
 } from 'lucide-react'
 
 const menuItems = [
@@ -37,7 +25,7 @@ export default function Sidebar() {
 
   return (
     <aside className="aqua-sidebar">
-      <div className="aqua-sidebar-brand">
+      <div className="aqua-brand">
         <div className="aqua-brand-icon">
           <Fish size={22} />
         </div>
@@ -47,16 +35,12 @@ export default function Sidebar() {
         </div>
       </div>
 
-      <div className="aqua-menu-label">MAIN MENU</div>
+      <div className="aqua-menu-label">MENU UTAMA</div>
 
-      <nav className="aqua-sidebar-nav">
+      <nav className="aqua-nav">
         {menuItems.map((item) => {
           const Icon = item.icon
-          const active =
-            item.href === '/'
-              ? pathname === '/'
-              : pathname === item.href
-
+          const active = pathname === item.href
           return (
             <Link
               key={item.href}
@@ -71,11 +55,14 @@ export default function Sidebar() {
       </nav>
 
       <div className="aqua-sidebar-footer">
-        <div className="aqua-admin-avatar">A</div>
-        <div>
-          <strong>Administrator</strong>
-          <span>System Operator</span>
+        <div className="aqua-admin">
+          <div className="aqua-avatar">A</div>
+          <div>
+            <strong>Administrator</strong>
+            <span>System Operator</span>
+          </div>
         </div>
+        <div className="aqua-version">AQUA-S Dashboard v1.0</div>
       </div>
     </aside>
   )
