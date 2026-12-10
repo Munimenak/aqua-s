@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import {
   LayoutDashboard,
   Activity,
-  ChartNoAxesCombined,
+  BarChart3,
   Cpu,
   Waves,
   Utensils,
