@@ -21,7 +21,7 @@ import {
 const menuItems = [
   { name: 'Dashboard', href: '/', icon: LayoutDashboard },
   { name: 'Live Monitoring', href: '/monitoring', icon: Activity },
-  { name: 'Analytics', href: '/analytics', icon: ChartNoAxesCombined },
+  { name: 'Analytics', href: '/analytics', icon: BarChart3 },
   { name: 'Device Management', href: '/devices', icon: Cpu },
   { name: 'Water Management', href: '/water-management', icon: Waves },
   { name: 'Automatic Feeder', href: '/feeder', icon: Utensils },
