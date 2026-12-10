@@ -733,3 +733,115 @@ body {
     height: 230px;
   }
 }
+
+/* ==================================
+   AQUA-S - UI ENHANCEMENT
+   TAHAP 5
+================================== */
+
+/* Smooth Interface */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Dashboard Enhancement */
+.dashboard-content {
+  width: 100%;
+}
+
+.aqua-dashboard {
+  animation: aquaFadeIn .45s ease;
+}
+
+/* Card Enhancement */
+.aqua-sensor-card,
+.aqua-panel {
+  transition: all .25s ease;
+}
+
+.aqua-sensor-card:hover,
+.aqua-panel:hover {
+  border-color: #cbd5e1;
+}
+
+/* Better Buttons */
+button,
+.aqua-icon-button,
+.aqua-pond-selector {
+  transition: all .2s ease;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(37,99,235,.35);
+  outline-offset: 3px;
+}
+
+/* Better Status Indicator */
+.aqua-status-dot {
+  box-shadow: 0 0 0 4px rgba(22,163,74,.12);
+}
+
+/* Scrollbar */
+.aqua-nav::-webkit-scrollbar {
+  width: 5px;
+}
+
+.aqua-nav::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,.25);
+  border-radius: 10px;
+}
+
+/* Responsive Improvements */
+@media (max-width: 900px) {
+  .aqua-topbar {
+    flex-wrap: wrap;
+  }
+
+  .aqua-sensor-card {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .aqua-panel {
+    padding: 15px;
+  }
+
+  .aqua-sensor-value {
+    font-size: 23px;
+  }
+
+  .aqua-topbar-actions {
+    width: 100%;
+  }
+}
+
+/* Animation */
+@keyframes aquaFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
