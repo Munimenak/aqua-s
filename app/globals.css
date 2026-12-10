@@ -3,541 +3,733 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==================================
+   AQUA-S SMART AQUACULTURE
+   GLOBAL STYLE
+================================== */
+
 :root {
-  --navy: #10243a;
-  --navy-light: #183650;
-  --cyan: #13b8c8;
-  --page-bg: #f3f7fb;
-  --text-main: #172b42;
-  --text-muted: #7c8da1;
-  --border: #e7edf3;
+  --aqua-primary: #0f2a4a;
+  --aqua-accent: #2563eb;
+  --aqua-bg: #f4f6fa;
+  --aqua-card: #ffffff;
+  --aqua-border: #e5e9f0;
+  --aqua-text: #1e293b;
+  --aqua-muted: #64748b;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
-  background: var(--page-bg);
-  color: var(--text-main);
-  font-family: Arial, sans-serif;
+  padding: 0;
+  min-height: 100%;
 }
 
-button {
-  font: inherit;
+body {
+  background: var(--aqua-bg);
+  color: var(--aqua-text);
 }
 
-.dashboard-shell {
-  min-height: 100vh;
-  display: flex;
-}
+/* SIDEBAR */
 
-.sidebar {
-  width: 260px;
-  min-width: 260px;
-  background: var(--navy);
+.aqua-sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: var(--aqua-primary);
   color: white;
-  padding: 25px 16px;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
 }
 
-.sidebar-brand {
+.aqua-brand {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 10px 30px;
+  padding: 25px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
 }
 
-.brand-icon {
-  width: 43px;
-  height: 43px;
-  border-radius: 13px;
-  background: var(--cyan);
+.aqua-brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: linear-gradient(135deg,#3b82f6,#06b6d4);
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
 }
 
-.sidebar-brand h1 {
+.aqua-brand h1 {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: .5px;
   margin: 0;
-  font-size: 21px;
-  letter-spacing: 1.5px;
 }
 
-.sidebar-brand p {
-  margin: 4px 0 0;
-  color: #9bb2c6;
+.aqua-brand p {
+  color: #93c5fd;
   font-size: 9px;
   letter-spacing: 1.4px;
+  margin: 4px 0 0;
 }
 
-.sidebar-section-label {
-  padding: 12px 12px;
-  color: #8299ad;
+.aqua-menu-label {
+  color: #94a3b8;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
+  padding: 25px 22px 12px;
 }
 
-.sidebar-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+.aqua-nav {
+  padding: 0 12px;
+  flex: 1;
+  overflow-y: auto;
 }
 
-.sidebar-link {
+.aqua-nav-item {
   display: flex;
   align-items: center;
   gap: 13px;
-  padding: 12px;
-  border-radius: 9px;
-  color: #b8c8d6;
-  text-decoration: none;
+  padding: 13px 15px;
+  border-radius: 8px;
+  color: #cbd5e1;
   font-size: 13px;
-  transition: 0.2s;
+  font-weight: 500;
+  margin-bottom: 5px;
+  text-decoration: none;
+  transition: .2s;
 }
 
-.sidebar-link:hover,
-.sidebar-link.active {
-  background: #20435a;
+.aqua-nav-item:hover {
+  background: rgba(255,255,255,.08);
   color: white;
 }
 
-.sidebar-link.active {
-  border-left: 3px solid var(--cyan);
+.aqua-nav-item.active {
+  background: var(--aqua-accent);
+  color: white;
 }
 
-.sidebar-bottom {
-  margin-top: auto;
-  padding: 18px 8px 0;
+.aqua-sidebar-footer {
+  padding: 17px 20px;
+  border-top: 1px solid rgba(255,255,255,.1);
 }
 
-.sidebar-device {
+.aqua-admin {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #1a354d;
-  padding: 13px;
-  border-radius: 10px;
+  margin-bottom: 12px;
 }
 
-.device-indicator {
-  width: 9px;
-  height: 9px;
+.aqua-avatar {
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: #f59e0b;
+  background: var(--aqua-accent);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
 }
 
-.sidebar-device strong {
+.aqua-admin strong,
+.aqua-admin span {
   display: block;
+}
+
+.aqua-admin strong {
   font-size: 12px;
 }
 
-.sidebar-device p {
-  margin: 4px 0 0;
-  color: #9bb2c6;
+.aqua-admin span,
+.aqua-version {
   font-size: 10px;
+  color: #94a3b8;
 }
 
-.sidebar-version {
-  text-align: center;
-  color: #8299ad;
-  font-size: 10px;
-  margin-top: 18px;
+/* MAIN LAYOUT */
+
+.dashboard-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--aqua-bg);
 }
 
 .dashboard-main {
-  min-width: 0;
   flex: 1;
-}
-
-.topbar {
-  height: 82px;
-  background: white;
-  border-bottom: 1px solid var(--border);
-  padding: 0 32px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.topbar-left h2 {
-  margin: 0;
-  font-size: 16px;
-}
-
-.topbar-left p {
-  margin: 5px 0 0;
-  color: var(--text-muted);
-  font-size: 11px;
-}
-
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.topbar-icon {
-  border: 0;
-  background: transparent;
-  color: #64788d;
-  cursor: pointer;
-}
-
-.topbar-profile {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #60758a;
-}
-
-.topbar-profile strong,
-.topbar-profile span {
-  display: block;
-}
-
-.topbar-profile strong {
-  color: var(--text-main);
-  font-size: 11px;
-}
-
-.topbar-profile span {
-  margin-top: 3px;
-  font-size: 10px;
-}
-
-.mobile-menu {
-  display: none;
-  border: 0;
-  background: transparent;
+  min-width: 0;
+  margin-left: 250px;
 }
 
 .dashboard-content {
-  padding: 30px;
-  max-width: 1600px;
+  padding: 25px 28px;
+  max-width: 1800px;
   margin: auto;
 }
 
-.page-container {
+/* TOPBAR */
+
+.aqua-topbar {
+  min-height: 82px;
+  background: white;
+  border-bottom: 1px solid var(--aqua-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 28px;
+  gap: 15px;
+}
+
+.aqua-topbar-title h2 {
+  font-size: 19px;
+  font-weight: 750;
+  color: var(--aqua-primary);
+  margin: 0;
+}
+
+.aqua-topbar-title p {
+  color: var(--aqua-muted);
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.aqua-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aqua-pond-selector,
+.aqua-icon-button {
+  height: 39px;
+  border: 1px solid var(--aqua-border);
+  background: white;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  color: var(--aqua-muted);
+  font-size: 12px;
+}
+
+.aqua-icon-button {
+  width: 39px;
+  cursor: pointer;
+}
+
+.aqua-profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--aqua-primary);
+}
+
+.aqua-profile strong,
+.aqua-profile span {
+  display: block;
+}
+
+.aqua-profile strong {
+  font-size: 12px;
+}
+
+.aqua-profile span {
+  font-size: 10px;
+  color: var(--aqua-muted);
+  margin-top: 3px;
+}
+
+/* DASHBOARD */
+
+.aqua-dashboard {
   display: flex;
   flex-direction: column;
   gap: 25px;
 }
 
-.welcome-section,
-.section-heading,
-.panel-heading {
+.aqua-welcome {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 15px;
 }
 
-.eyebrow {
-  color: var(--cyan);
+.aqua-eyebrow {
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
+  color: var(--aqua-accent);
+  font-weight: 800;
 }
 
-.welcome-section h1 {
-  margin: 8px 0;
+.aqua-welcome h1 {
   font-size: 25px;
+  font-weight: 800;
+  color: var(--aqua-primary);
+  margin: 7px 0 0;
 }
 
-.welcome-section p,
-.section-heading p,
-.panel-heading p {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 12px;
+.aqua-welcome p {
+  color: var(--aqua-muted);
+  font-size: 13px;
+  margin-top: 6px;
 }
 
-.connection-status {
+.aqua-connection {
   display: flex;
   align-items: center;
   gap: 8px;
+  padding: 9px 13px;
   background: white;
-  border: 1px solid var(--border);
-  border-radius: 30px;
-  padding: 10px 14px;
-  color: #64788d;
+  border: 1px solid var(--aqua-border);
+  border-radius: 20px;
   font-size: 11px;
+  color: var(--aqua-muted);
 }
 
-.status-dot {
+.aqua-status-dot {
   width: 8px;
   height: 8px;
+  background: #16a34a;
   border-radius: 50%;
 }
 
-.status-dot.offline {
-  background: #f59e0b;
+.aqua-status-dot.offline {
+  background: #dc2626;
 }
 
-.section-heading h2,
-.panel-heading h2 {
-  margin: 0 0 6px;
-  font-size: 15px;
+/* SECTION */
+
+.aqua-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
-.update-label {
+.aqua-section-heading,
+.aqua-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.aqua-section-heading h2,
+.aqua-panel-heading h2 {
+  font-size: 16px;
+  color: var(--aqua-primary);
+  font-weight: 750;
+  margin: 0;
+}
+
+.aqua-section-heading p,
+.aqua-panel-heading p {
+  color: var(--aqua-muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.aqua-update {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--text-muted);
+  color: var(--aqua-muted);
   font-size: 11px;
 }
 
-.sensor-grid {
+/* SENSOR CARDS */
+
+.aqua-sensor-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 17px;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 14px;
 }
 
-.sensor-card,
-.panel {
+.aqua-sensor-card {
   background: white;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 20px;
+  border: 1px solid var(--aqua-border);
+  border-radius: 12px;
+  padding: 17px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  transition: .2s;
+  min-width: 0;
 }
 
-.sensor-card-top {
+.aqua-sensor-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,.07);
+}
+
+.aqua-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.sensor-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 11px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #e8f8fa;
-  color: #0b9eae;
-}
-
-.sensor-status,
-.panel-tag {
-  background: #f1f5f9;
-  color: #8291a2;
-  padding: 5px 8px;
-  border-radius: 20px;
-  font-size: 9px;
-}
-
-.sensor-title {
-  margin: 20px 0 8px;
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
-.sensor-value {
-  font-size: 28px;
-  font-weight: 700;
-}
-
-.sensor-value span {
-  margin-left: 5px;
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 400;
-}
-
-.sensor-description {
-  margin: 8px 0 0;
-  color: #91a0b0;
-  font-size: 10px;
-}
-
-.dashboard-grid {
+.aqua-sensor-icon,
+.aqua-actuator-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+  place-items: center;
+}
+
+.aqua-sensor-icon.orange {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.aqua-sensor-icon.green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.aqua-sensor-icon.cyan {
+  background: #cffafe;
+  color: #0891b2;
+}
+
+.aqua-sensor-icon.purple {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+.aqua-sensor-icon.blue {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.aqua-no-data {
+  font-size: 9px;
+  background: #f1f5f9;
+  color: #64748b;
+  padding: 4px 7px;
+  border-radius: 10px;
+}
+
+.aqua-sensor-name {
+  color: var(--aqua-muted);
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+.aqua-sensor-value {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--aqua-primary);
+  margin-top: 9px;
+}
+
+.aqua-sensor-value span {
+  font-size: 12px;
+  color: var(--aqua-muted);
+  margin-left: 5px;
+  font-weight: 500;
+}
+
+.aqua-sensor-description {
+  color: var(--aqua-muted);
+  font-size: 10px;
+  margin-top: 10px;
+}
+
+/* PANELS */
+
+.aqua-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.7fr) minmax(300px,1fr);
   gap: 18px;
 }
 
-.panel-heading {
-  margin-bottom: 20px;
+.aqua-panel {
+  background: white;
+  border: 1px solid var(--aqua-border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  min-width: 0;
 }
 
-.empty-chart {
-  min-height: 235px;
-  border: 1px dashed #dbe5ed;
-  border-radius: 10px;
+.aqua-panel-heading {
+  margin-bottom: 18px;
+}
+
+.aqua-panel-tag {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--aqua-accent);
+  background: #eff6ff;
+  padding: 6px 9px;
+  border-radius: 12px;
+}
+
+.aqua-chart-area {
+  height: 270px;
+  position: relative;
+}
+
+.aqua-chart-empty {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  color: #9aabba;
+  color: #94a3b8;
+  background: rgba(255,255,255,.82);
   text-align: center;
+  gap: 9px;
 }
 
-.empty-chart strong {
-  color: #64788d;
+.aqua-chart-empty strong {
+  color: var(--aqua-primary);
   font-size: 13px;
 }
 
-.empty-chart span {
+.aqua-chart-empty span {
   font-size: 11px;
 }
 
-.device-status-row {
+.aqua-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 12px;
+  color: var(--aqua-muted);
+  font-size: 10px;
+}
+
+.aqua-chart-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aqua-chart-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.legend-blue {
+  background: #2563eb;
+}
+
+.legend-green {
+  background: #16a34a;
+}
+
+.legend-cyan {
+  background: #0891b2;
+}
+
+.legend-purple {
+  background: #7c3aed;
+}
+
+/* ACTUATORS */
+
+.aqua-actuator-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aqua-actuator-item {
   display: flex;
   justify-content: space-between;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 12px;
+  align-items: center;
+  gap: 8px;
+  padding: 11px;
+  background: var(--aqua-bg);
+  border: 1px solid var(--aqua-border);
+  border-radius: 9px;
 }
 
-.status-text {
-  color: #d18b20;
+.aqua-actuator-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.aqua-actuator-icon {
+  background: #dbeafe;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.aqua-actuator-left strong,
+.aqua-actuator-left span {
+  display: block;
+}
+
+.aqua-actuator-left strong {
   font-size: 11px;
+  color: var(--aqua-text);
 }
 
-.offline-text {
-  color: #dc7777;
+.aqua-actuator-left span {
+  font-size: 9px;
+  color: var(--aqua-muted);
+  margin-top: 4px;
 }
 
-.device-note {
-  margin-top: 18px;
-  padding: 12px;
+.aqua-actuator-pending {
+  color: #64748b;
+  background: #e2e8f0;
+  padding: 5px 8px;
+  border-radius: 10px;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.aqua-control-note {
+  padding: 11px;
+  margin-top: 13px;
+  background: #eff6ff;
+  color: #1d4ed8;
   border-radius: 8px;
-  background: #f5f8fb;
-  color: var(--text-muted);
   font-size: 10px;
   line-height: 1.6;
 }
 
-.activity-panel {
-  min-height: 150px;
+/* BOTTOM */
+
+.aqua-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
 }
 
-.empty-activity {
-  padding: 20px;
-  text-align: center;
-  color: var(--text-muted);
+.aqua-device-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--aqua-border);
   font-size: 12px;
-  background: #f8fafc;
-  border-radius: 9px;
 }
 
-/* TABLET */
-@media (max-width: 1100px) {
-  .sidebar {
-    width: 225px;
-    min-width: 225px;
+.aqua-status-text {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.offline-text {
+  color: #dc2626;
+}
+
+.aqua-empty-activity {
+  padding: 35px 10px;
+  text-align: center;
+  color: var(--aqua-muted);
+  font-size: 12px;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 1150px) {
+  .aqua-sensor-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
   }
 
-  .sensor-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .aqua-main-grid {
+    grid-template-columns: 1fr;
   }
 }
 
-/* MOBILE */
+/* RESPONSIVE MOBILE */
+
 @media (max-width: 760px) {
-  .dashboard-shell {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    display: flex;
+  .aqua-sidebar {
     width: 100%;
     min-width: 0;
     min-height: auto;
-    padding: 15px;
+    height: auto;
+    position: relative;
   }
 
-  .sidebar-brand {
-    padding-bottom: 12px;
-  }
-
-  .sidebar-section-label,
-  .sidebar-bottom {
-    display: none;
-  }
-
-  .sidebar-nav {
+  .aqua-nav {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    padding: 10px;
   }
 
-  .sidebar-link {
-    padding: 10px 7px;
-    font-size: 10px;
-    gap: 7px;
-  }
-
-  .sidebar-link svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .dashboard-content {
-    padding: 20px 15px;
-  }
-
-  .topbar {
-    height: 72px;
-    padding: 0 15px;
-  }
-
-  .mobile-menu {
+  .aqua-menu-label,
+  .aqua-sidebar-footer {
     display: none;
   }
 
-  .topbar-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .topbar-left h2 {
-    font-size: 13px;
-  }
-
-  .topbar-left p {
+  .aqua-nav-item {
     font-size: 10px;
+    padding: 10px;
   }
 
-  .topbar-actions {
-    gap: 10px;
+  .dashboard-main {
+    margin-left: 0;
   }
 
-  .topbar-profile div {
-    display: none;
-  }
-
-  .welcome-section {
+  .aqua-topbar {
+    padding: 15px;
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .welcome-section h1 {
+  .aqua-topbar-actions {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-content {
+    padding: 18px 14px;
+  }
+
+  .aqua-welcome {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .aqua-welcome h1 {
     font-size: 21px;
   }
 
-  .dashboard-grid {
+  .aqua-sensor-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .aqua-bottom-grid {
     grid-template-columns: 1fr;
+  }
+
+  .aqua-profile div {
+    display: none;
   }
 }
 
 /* SMALL MOBILE */
+
 @media (max-width: 460px) {
-  .sensor-grid {
+  .aqua-sensor-grid {
     grid-template-columns: 1fr;
   }
 
-  .section-heading {
+  .aqua-section-heading {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .aqua-chart-area {
+    height: 230px;
   }
 }
