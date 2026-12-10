@@ -1,0 +1,20 @@
+
+import Sidebar from './Sidebar'
+import Topbar from './Topbar'
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <div className="dashboard-shell">
+      <Sidebar />
+
+      <div className="dashboard-main">
+        <Topbar />
+        <main className="dashboard-content">{children}</main>
+      </div>
+    </div>
+  )
+}
