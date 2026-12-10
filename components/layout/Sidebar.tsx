@@ -1,4 +1,3 @@
-
 'use client'
 
 import Link from 'next/link'
@@ -15,29 +14,28 @@ import {
   History,
   Settings,
   Fish,
-  ChevronLeft,
 } from 'lucide-react'
 
-const menuItems = [
+const menus = [
   { name: 'Dashboard', href: '/', icon: LayoutDashboard },
   { name: 'Live Monitoring', href: '/monitoring', icon: Activity },
-  { name: 'Analytics', href: '/analytics', icon: BarChart3 },
-  { name: 'Device Management', href: '/devices', icon: Cpu },
-  { name: 'Water Management', href: '/water-management', icon: Waves },
-  { name: 'Automatic Feeder', href: '/feeder', icon: Utensils },
-  { name: 'Lighting Control', href: '/lighting', icon: Lightbulb },
-  { name: 'Alerts & Notifications', href: '/alerts', icon: Bell },
-  { name: 'Historical Data', href: '/history', icon: History },
-  { name: 'System Settings', href: '/settings', icon: Settings },
+  { name: 'Analitik', href: '/analytics', icon: BarChart3 },
+  { name: 'Perangkat', href: '/devices', icon: Cpu },
+  { name: 'Manajemen Air', href: '/water-management', icon: Waves },
+  { name: 'Auto Feeder', href: '/feeder', icon: Utensils },
+  { name: 'Kontrol Lampu', href: '/lighting', icon: Lightbulb },
+  { name: 'Alarm', href: '/alerts', icon: Bell },
+  { name: 'Riwayat Data', href: '/history', icon: History },
+  { name: 'Pengaturan', href: '/settings', icon: Settings },
 ]
 
 export default function Sidebar() {
   const pathname = usePathname()
 
   return (
-    <aside className="sidebar">
-      <div className="sidebar-brand">
-        <div className="brand-icon">
+    <aside className="aqua-sidebar">
+      <div className="aqua-brand">
+        <div className="aqua-brand-icon">
           <Fish size={25} />
         </div>
         <div>
@@ -46,10 +44,10 @@ export default function Sidebar() {
         </div>
       </div>
 
-      <div className="sidebar-section-label">MAIN MENU</div>
+      <div className="aqua-menu-label">MAIN MENU</div>
 
-      <nav className="sidebar-nav">
-        {menuItems.map((item) => {
+      <nav className="aqua-nav">
+        {menus.map((item) => {
           const Icon = item.icon
           const active = pathname === item.href
 
@@ -57,7 +55,7 @@ export default function Sidebar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`sidebar-link ${active ? 'active' : ''}`}
+              className={`aqua-nav-item ${active ? 'active' : ''}`}
             >
               <Icon size={19} />
               <span>{item.name}</span>
@@ -66,15 +64,15 @@ export default function Sidebar() {
         })}
       </nav>
 
-      <div className="sidebar-bottom">
-        <div className="sidebar-device">
-          <div className="device-indicator" />
+      <div className="aqua-sidebar-footer">
+        <div className="aqua-admin">
+          <div className="aqua-avatar">A</div>
           <div>
-            <strong>ESP32 Device</strong>
-            <p>Connection status</p>
+            <strong>Administrator</strong>
+            <span>System Operator</span>
           </div>
         </div>
-        <div className="sidebar-version">AQUA-S Dashboard v1.0</div>
+        <span className="aqua-version">AQUA-S Dashboard v2.0</span>
       </div>
     </aside>
   )
