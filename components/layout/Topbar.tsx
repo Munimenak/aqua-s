@@ -1,33 +1,30 @@
-
 'use client'
 
-import { Bell, Menu, Search, UserCircle } from 'lucide-react'
+import { Bell, Search, UserCircle } from 'lucide-react'
 
 export default function Topbar() {
   return (
-    <header className="topbar">
-      <div className="topbar-left">
-        <button className="mobile-menu" aria-label="Menu">
-          <Menu size={22} />
-        </button>
-
-        <div>
-          <h2>Smart Aquaculture Dashboard</h2>
-          <p>Monitoring and Management System</p>
-        </div>
+    <header className="aqua-topbar">
+      <div className="aqua-topbar-title">
+        <h2>Dashboard Monitoring</h2>
+        <p>Monitoring dan manajemen sistem akuakultur</p>
       </div>
 
-      <div className="topbar-actions">
-        <button className="topbar-icon" aria-label="Search">
+      <div className="aqua-topbar-actions">
+        <div className="aqua-pond-selector">
+          Kolam Utama
+        </div>
+
+        <button className="aqua-icon-button" aria-label="Search">
           <Search size={19} />
         </button>
 
-        <button className="topbar-icon" aria-label="Notifications">
+        <button className="aqua-icon-button" aria-label="Notifications">
           <Bell size={19} />
         </button>
 
-        <div className="topbar-profile">
-          <UserCircle size={29} />
+        <div className="aqua-profile">
+          <UserCircle size={30} />
           <div>
             <strong>Administrator</strong>
             <span>System Operator</span>
